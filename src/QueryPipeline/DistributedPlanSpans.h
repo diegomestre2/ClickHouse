@@ -79,7 +79,7 @@ public:
     /// Opens the span of the stage, the parent in the scope: in-process tasks started in it attach to it.
     [[nodiscard]] OpenTelemetry::ParentSpanGuard startStage(const String & stage_name, const DistributedQueryStage & stage);
 
-    /// The executor saw the stage end: its span ends `OK`, at the end of its last task.
+    /// The executor saw the stage end: if every task of it succeeded, its span ends `OK`, at the end of its last task.
     void stageFinished(const String & stage_name);
 
     /// Ends `OK` the spans of the stages whose tasks all succeeded, at the end of their last task: the stages nobody waits
